@@ -6,7 +6,6 @@
     <title>TN Gaming - Nhận Key 24H</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* Hiệu ứng chạy đổi màu RGB 7 màu siêu nhanh cho viền và tiêu đề */
         @keyframes rgbGlow {
             0% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
             14% { color: #ff7f00; border-color: #ff7f00; box-shadow: 0 0 20px rgba(255,127,0,0.4); }
@@ -28,7 +27,7 @@
             border-radius: 16px; 
             text-align: center; 
             border: 2px solid #ff0000;
-            animation: rgbGlow 2s linear infinite; /* Chỉnh số giây nhỏ lại (ví dụ 1s hoặc 2s) để đổi màu cực nhanh */
+            animation: rgbGlow 2s linear infinite;
         }
 
         h2 { 
@@ -56,7 +55,9 @@
         
         #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00aa7f; display: none; }
         #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
-        .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: auto; }
+        .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: 100%; }
+        .reset-btn { background: #3a2a2a; color: #ff6b6b; font-size: 13px; padding: 10px 15px; margin-top: 10px; width: 100%; border: 1px solid #ff4b4b; }
+        
         .notice-box { background: rgba(0, 255, 200, 0.1); border: 1px solid #00aa7f; color: #00ffcc; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; display: none; }
         .error-box { background: rgba(255, 75, 75, 0.1); border: 1px solid #ff4b4b; color: #ff6b6b; padding: 15px; border-radius: 8px; font-size: 14px; line-height: 1.5; display: none; }
     </style>
@@ -78,6 +79,7 @@
         <div style="font-size: 12px; color: #888; margin-bottom: 5px;">MÃ KEY CỦA BẠN:</div>
         <div id="key-text">---</div>
         <button class="copy-btn" onclick="copyKey()">Sao chép Key</button>
+        <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác / Tạo Mới</button>
     </div>
 </div>
 
@@ -87,6 +89,10 @@
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     window.onload = function() {
+        kiemTraTrangThai();
+    };
+
+    function kiemTraTrangThai() {
         const savedKey = localStorage.getItem('tn_saved_key');
         const savedTime = localStorage.getItem('tn_saved_time');
         
@@ -95,6 +101,9 @@
             if (hoursPassed < 24) {
                 hienThiKey(savedKey);
                 document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay:";
+                document.getElementById('btn-get').style.display = 'none';
+                document.getElementById('notice').style.display = 'none';
+                document.getElementById('error-msg').style.display = 'none';
                 return;
             } else {
                 localStorage.removeItem('tn_saved_key');
@@ -112,7 +121,7 @@
             document.getElementById('error-msg').style.display = 'block';
             document.getElementById('desc').style.display = 'none';
         }
-    };
+    }
 
     function randomKey(length) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -157,6 +166,14 @@
         const keyText = document.getElementById('key-text').innerText;
         navigator.clipboard.writeText(keyText);
         alert("Đã sao chép Key: " + keyText);
+    }
+
+    function layKeyKhac() {
+        if (confirm("Bạn có chắc muốn lấy key mới không?")) {
+            localStorage.removeItem('tn_saved_key');
+            localStorage.removeItem('tn_saved_time');
+            location.reload();
+        }
     }
 </script>
 
