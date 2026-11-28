@@ -17,7 +17,7 @@
             100% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
         }
 
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
         
         .box { 
             background: #1a1a24; 
@@ -28,6 +28,7 @@
             text-align: center; 
             border: 2px solid #ff0000;
             animation: rgbGlow 2s linear infinite;
+            margin-bottom: 30px;
         }
 
         h2 { 
@@ -57,6 +58,41 @@
         #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
         .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: 100%; }
         .reset-btn { background: #3a2a2a; color: #ff6b6b; font-size: 13px; padding: 10px 15px; margin-top: 10px; width: 100%; border: 1px solid #ff4b4b; }
+
+        /* Giao diện Admin Panel bên dưới */
+        .admin-box {
+            background: #1a1a24;
+            width: 90%;
+            max-width: 380px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #38bdf8;
+            box-sizing: border-box;
+        }
+        .admin-box h3 { color: #38bdf8; margin-top: 0; font-size: 16px; text-align: center; }
+        .admin-box input {
+            width: 100%;
+            padding: 10px;
+            background: #121218;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .admin-btn { background: #38bdf8; color: #000; padding: 10px; font-size: 14px; margin-top: 0; font-weight: bold; }
+        .vip-btn { background: #eab308; color: #000; padding: 10px; font-size: 14px; margin-top: 8px; font-weight: bold; }
+        .key-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #121218;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; width: auto; margin: 0; }
     </style>
 </head>
 <body>
@@ -72,6 +108,29 @@
         <div id="key-text">---</div>
         <button class="copy-btn" onclick="copyKey()">Sao chép Key</button>
         <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác</button>
+    </div>
+</div>
+
+<!-- KHUNG QUẢN LÝ ADMIN -->
+<div class="admin-box">
+    <h3>KHU VỰC ADMIN</h3>
+    
+    <!-- Đăng nhập -->
+    <div id="admin-login">
+        <input type="password" id="adminPass" placeholder="Nhập mật khẩu Admin...">
+        <button class="admin-btn" onclick="checkAdminLogin()">Đăng Nhập</button>
+    </div>
+
+    <!-- Bảng điều khiển admin -->
+    <div id="admin-panel" style="display: none;">
+        <input type="text" id="customKeyInput" placeholder="Nhập mã key tùy chỉnh...">
+        <button class="admin-btn" onclick="adminThemKey('24H')">Thêm Key 24H</button>
+        <button class="vip-btn" onclick="adminThemKey('VIP')">✨ Tạo Key Vĩnh Viễn (VIP)</button>
+        
+        <p style="font-size: 13px; color: #aaa; margin: 15px 0 5px 0; text-align: left;">Danh sách Key hiện tại:</p>
+        <div id="adminKeyList" style="max-height: 180px; overflow-y: auto; text-align: left;">
+            <!-- Load key vào đây -->
+        </div>
     </div>
 </div>
 
@@ -99,10 +158,11 @@
         }
     };
 
-    function randomKey(length) {
+    function randomKey(type) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        let result = 'TN24H-';
-        for (let i = 0; i < length; i++) {
+        let prefix = (type === 'VIP') ? 'TN-VIP-' : 'TN24H-';
+        let result = prefix;
+        for (let i = 0; i < 8; i++) {
             result += chars.charAt(Math.floor(Math.random() * chars.length));
         }
         return result;
@@ -113,7 +173,7 @@
         btn.disabled = true;
         btn.innerText = "Đang khởi tạo Key...";
 
-        const newKey = randomKey(8);
+        const newKey = randomKey('24H');
 
         const { error } = await db
             .from('keys')
@@ -145,10 +205,80 @@
     }
 
     function layKeyKhac() {
-        // Xóa lưu trữ cũ và chuyển hướng thẳng sang trang Blogger yêu cầu
         localStorage.removeItem('tn_saved_key');
         localStorage.removeItem('tn_saved_time');
         window.location.href = BLOGGER_LINK;
+    }
+
+    // --- LOGIC ADMIN ---
+    const ADMIN_PASS = "123"; // Mật khẩu admin
+
+    function checkAdminLogin() {
+        const input = document.getElementById('adminPass').value;
+        if (input === ADMIN_PASS) {
+            document.getElementById('admin-login').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            loadAdminKeys();
+        } else {
+            alert("Mật khẩu Admin không đúng!");
+        }
+    }
+
+    async function loadAdminKeys() {
+        const { data, error } = await db.from('keys').select('key_code');
+        const container = document.getElementById('adminKeyList');
+        container.innerHTML = '';
+
+        if (error) {
+            container.innerHTML = '<div style="color:red; font-size:12px;">Lỗi tải danh sách key!</div>';
+            return;
+        }
+
+        if (data && data.length > 0) {
+            data.forEach(item => {
+                let isVip = item.key_code.includes('VIP');
+                let colorTag = isVip ? '#eab308' : '#00ffcc';
+                container.innerHTML += `
+                    <div class="key-item">
+                        <span style="font-family:monospace; color:${colorTag};">${item.key_code}</span>
+                        <button class="del-btn" onclick="adminXoaKey('${item.key_code}')">Xóa</button>
+                    </div>
+                `;
+            });
+        } else {
+            container.innerHTML = '<div style="color:#777; font-size:12px;">Chưa có key nào.</div>';
+        }
+    }
+
+    async function adminThemKey(type) {
+        const customInput = document.getElementById('customKeyInput').value.trim();
+        let keyToAdd = "";
+
+        if (customInput !== "") {
+            keyToAdd = customInput;
+        } else {
+            keyToAdd = randomKey(type); // Sẽ sinh ra dạng TN-VIP-xxxx nếu là vĩnh viễn
+        }
+
+        const { error } = await db.from('keys').insert([{ key_code: keyToAdd, hwid: '' }]);
+        if (error) {
+            alert("Lỗi khi thêm key (có thể bị trùng mã)!");
+        } else {
+            alert("Đã tạo thành công Key (" + type + "): " + keyToAdd);
+            document.getElementById('customKeyInput').value = "";
+            loadAdminKeys();
+        }
+    }
+
+    async function adminXoaKey(keyCode) {
+        if (!confirm("Bạn có chắc muốn xóa key: " + keyCode + " không?")) return;
+
+        const { error } = await db.from('keys').delete().eq('key_code', keyCode);
+        if (error) {
+            alert("Lỗi khi xóa key!");
+        } else {
+            loadAdminKeys();
+        }
     }
 </script>
 
