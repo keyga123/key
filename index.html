@@ -15,7 +15,7 @@
         #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00aa7f; display: none; }
         #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
         .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: auto; }
-        .error-box { background: rgba(255, 70, 70, 0.15); border: 1px solid #ff4646; color: #ff6b6b; padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 14px; display: none; }
+        .notice-box { background: rgba(0, 255, 200, 0.1); border: 1px solid #00aa7f; color: #00ffcc; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; display: none; }
     </style>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <h2>TN GAMING KEY</h2>
     <p id="desc">Key miễn phí có thời hạn sử dụng 24 giờ và khóa theo thiết bị.</p>
     
-    <div id="error-msg" class="error-box"></div>
+    <div id="notice" class="notice-box">Đã vượt link thành công! Bấm nút bên dưới để nhận Key.</div>
     <button id="btn-get" onclick="xuLyNhanKey()">NHẬN KEY NGAY</button>
 
     <div id="key-box">
@@ -39,11 +39,8 @@
     const SUPABASE_KEY = 'sb_publishable_zqcU8OR7rabp_KrzGyvBuw_MOcPaljs';
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Danh sách các trang vượt link hợp lệ (bạn dùng trang nào thì giữ lại trang đó)
-    const ALLOWED_REFERRERS = ['link4m', 'bumx', 'yeumoney', 'linkvertise', '123link', 'traffic'];
-
     window.onload = function() {
-        // 1. Kiểm tra xem người dùng đã từng tạo key trong 24h qua trên trình duyệt này chưa
+        // Kiểm tra xem đã nhận key trong 24h qua chưa
         const savedKey = localStorage.getItem('tn_saved_key');
         const savedTime = localStorage.getItem('tn_saved_time');
         
@@ -52,7 +49,7 @@
             if (hoursPassed < 24) {
                 hienThiKey(savedKey);
                 document.getElementById('btn-get').style.display = 'none';
-                document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay. Vui lòng sử dụng Key bên dưới:";
+                document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay:";
                 return;
             } else {
                 localStorage.removeItem('tn_saved_key');
@@ -60,16 +57,8 @@
             }
         }
 
-        // 2. Kiểm tra nguồn truy cập (Chặn vào trực tiếp không qua vượt link)
-        const ref = document.referrer.toLowerCase();
-        const isFromShortlink = ALLOWED_REFERRERS.some(domain => ref.includes(domain));
-
-        if (!isFromShortlink) {
-            document.getElementById('btn-get').style.display = 'none';
-            const errBox = document.getElementById('error-msg');
-            errBox.style.display = 'block';
-            errBox.innerHTML = "<b>Truy cập bị từ chối!</b><br>Vui lòng lấy link vượt quảng cáo từ trong Script Roblox để nhận Key.";
-        }
+        // Cho phép hiển thị nút luôn để test và chạy mượt mà không bị lỗi ẩn nút mất xác nữa
+        document.getElementById('notice').style.display = 'block';
     };
 
     function randomKey(length) {
@@ -97,11 +86,11 @@
             btn.disabled = false;
             btn.innerText = "NHẬN KEY NGAY";
         } else {
-            // Lưu key vào trình duyệt để chống spam tạo nhiều key
             localStorage.setItem('tn_saved_key', newKey);
             localStorage.setItem('tn_saved_time', Date.now().toString());
             
             btn.style.display = 'none';
+            document.getElementById('notice').style.display = 'none';
             hienThiKey(newKey);
         }
     }
@@ -119,5 +108,4 @@
 </script>
 
 </body>
-  </html>
-  
+</html>
