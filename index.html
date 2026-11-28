@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TN Gaming - Quản Lý Key & Link4M</title>
+    <title>TN Gaming - Nhận Key 24H</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         @keyframes rgbGlow {
@@ -17,97 +17,67 @@
             100% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
         }
 
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         
         .box { 
             background: #1a1a24; 
             width: 90%; 
-            max-width: 400px; 
-            padding: 25px; 
+            max-width: 380px; 
+            padding: 30px 25px; 
             border-radius: 16px; 
             text-align: center; 
             border: 2px solid #ff0000;
             animation: rgbGlow 2s linear infinite;
-            margin: 20px 0;
         }
 
-        h2 { margin-top: 0; letter-spacing: 1.5px; animation: rgbGlow 2s linear infinite; font-size: 22px; }
-        p { color: #aaa; font-size: 13px; line-height: 1.4; }
+        h2 { 
+            margin-top: 0; 
+            letter-spacing: 1.5px; 
+            animation: rgbGlow 2s linear infinite;
+        }
+
+        p { color: #aaa; font-size: 14px; line-height: 1.5; }
         
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            background: #121218;
-            border: 1px solid #333;
-            color: #fff;
-            border-radius: 8px;
-            box-sizing: border-box;
-            margin-top: 10px;
-            font-size: 14px;
-        }
-
         button { 
             background: linear-gradient(45deg, #00aa7f, #00d49f); 
             color: #000; 
             border: none; 
-            padding: 12px 20px; 
-            font-size: 15px; 
-            border-radius: 8px; 
+            padding: 14px 20px; 
+            font-size: 16px; 
+            border-radius: 10px; 
             cursor: pointer; 
             font-weight: bold; 
             width: 100%; 
-            margin-top: 12px; 
+            margin-top: 15px; 
             transition: 0.2s; 
         }
         button:disabled { background: #333; color: #777; cursor: not-allowed; }
         
-        .section { margin-top: 15px; padding-top: 15px; border-top: 1px solid #2a2a3a; text-align: left; }
-        .section-title { font-size: 13px; color: #00ffcc; font-weight: bold; margin-bottom: 8px; }
-        
-        #key-box { background: #121218; padding: 12px; border-radius: 8px; border: 1px dashed #00aa7f; text-align: center; margin-top: 10px; display: none; }
-        #key-text { font-size: 18px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
-        
-        .copy-btn { background: #2a2a3a; color: #fff; font-size: 12px; padding: 8px; margin-top: 8px; width: 100%; }
-        .reset-btn { background: #3a2a2a; color: #ff6b6b; font-size: 12px; padding: 8px; margin-top: 8px; width: 100%; border: 1px solid #ff4b4b; }
-        .error-box { background: rgba(255, 75, 75, 0.1); border: 1px solid #ff4b4b; color: #ff6b6b; padding: 12px; border-radius: 8px; font-size: 13px; text-align: center; display: none; }
+        #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00aa7f; display: none; }
+        #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
+        .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: 100%; }
+        .reset-btn { background: #3a2a2a; color: #ff6b6b; font-size: 13px; padding: 10px 15px; margin-top: 10px; width: 100%; border: 1px solid #ff4b4b; }
     </style>
 </head>
 <body>
 
 <div class="box">
-    <h2>TN GAMING SYSTEM</h2>
-    <p id="desc">Hệ thống quản lý Key 24H & Rút gọn Link Link4M.</p>
+    <h2>TN GAMING KEY</h2>
+    <p id="desc">Nhấn nút bên dưới để nhận Key sử dụng trong 24 giờ.</p>
     
-    <div id="error-msg" class="error-box">
-        <b>Truy cập bị từ chối!</b><br>Vui lòng vượt link từ Link4M để nhận Key.
-    </div>
+    <button id="btn-get" onclick="xuLyNhanKey()">NHẬN KEY NGAY</button>
 
-    <!-- KHU VỰC NHẬN KEY CHO NGƯỜI CHƠI -->
-    <div id="user-view">
-        <button id="btn-get" onclick="xuLyNhanKey()" style="display:none;">NHẬN KEY NGAY</button>
-        <div id="key-box">
-            <div style="font-size: 11px; color: #888; margin-bottom: 3px;">MÃ KEY CỦA BẠN:</div>
-            <div id="key-text">---</div>
-            <button class="copy-btn" onclick="copyText('key-text', 'Đã sao chép Key!')">Sao chép Key</button>
-            <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác / Tạo Mới</button>
-        </div>
-    </div>
-
-    <!-- KHU VỰC TẠO LINK LINK4M (Dành cho Admin/Bạn tự tạo link) -->
-    <div class="section">
-        <div class="section-title">⚡ Tạo Link Rút Gọn Link4M Nhanh:</div>
-        <input type="text" id="target-url" placeholder="Dán link web nhận key vào đây..." value="https://keyga123.github.io/key/">
-        <button onclick="taoLinkLink4M()" style="background: linear-gradient(45deg, #0077aa, #00b4d4); color:#fff;">Tạo Link Link4M</button>
-        <input type="text" id="result-link4m" placeholder="Link rút gọn sẽ hiện ở đây..." readonly style="font-size: 12px; color: #00ffcc;">
-        <button class="copy-btn" id="copy-link4m-btn" onclick="copyText('result-link4m', 'Đã sao chép Link4M!')" style="display:none;">Sao chép Link Link4M</button>
+    <div id="key-box">
+        <div style="font-size: 12px; color: #888; margin-bottom: 5px;">MÃ KEY CỦA BẠN:</div>
+        <div id="key-text">---</div>
+        <button class="copy-btn" onclick="copyKey()">Sao chép Key</button>
+        <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác / Tạo Mới</button>
     </div>
 </div>
 
 <script>
     const SUPABASE_URL = 'https://gfkadwepacfldchaabsn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zqcU8OR7rabp_KrzGyvBuw_MOcPaljs';
-    const LINK4M_TOKEN = '67d2f114875f8e29865d1fa9'; // Token Link4M của bạn[span_2](start_span)[span_2](end_span)
-    
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     window.onload = function() {
@@ -120,22 +90,10 @@
                 hienThiKey(savedKey);
                 document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay:";
                 document.getElementById('btn-get').style.display = 'none';
-                document.getElementById('error-msg').style.display = 'none';
-                return;
             } else {
                 localStorage.removeItem('tn_saved_key');
                 localStorage.removeItem('tn_saved_time');
             }
-        }
-
-        const referrer = document.referrer;
-        const urlParams = new URLSearchParams(window.location.search);
-        
-        if (referrer.includes("link4m") || urlParams.has("bypass") || referrer !== "") {
-            document.getElementById('btn-get').style.display = 'block';
-            document.getElementById('desc').innerText = "Vượt link thành công! Bấm nút bên dưới:";
-        } else {
-            document.getElementById('error-msg').style.display = 'block';
         }
     };
 
@@ -154,7 +112,10 @@
         btn.innerText = "Đang khởi tạo Key...";
 
         const newKey = randomKey(8);
-        const { error } = await db.from('keys').insert([{ key_code: newKey, hwid: '' }]);
+
+        const { error } = await db
+            .from('keys')
+            .insert([{ key_code: newKey, hwid: '' }]);
 
         if (error) {
             alert("Lỗi kết nối máy chủ, vui lòng thử lại!");
@@ -163,6 +124,7 @@
         } else {
             localStorage.setItem('tn_saved_key', newKey);
             localStorage.setItem('tn_saved_time', Date.now().toString());
+            
             btn.style.display = 'none';
             document.getElementById('desc').innerText = "Mã Key của bạn đã sẵn sàng:";
             hienThiKey(newKey);
@@ -174,43 +136,10 @@
         document.getElementById('key-text').innerText = key;
     }
 
-    async function taoLinkLink4M() {
-        const urlInput = document.getElementById('target-url').value;
-        if (!urlInput) {
-            alert("Vui lòng nhập URL cần rút gọn!");
-            return;
-        }
-
-        // Gọi API Link4M dùng token của bạn
-        const apiUrl = `https://link4m.com/api?api=${LINK4M_TOKEN}&url=${encodeURIComponent(urlInput)}`;
-        
-        try {
-            const response = await fetch(apiUrl);
-            const data = await response.json();
-            
-            if (data.status === 'success' || data.shortenedUrl || data.url) {
-                const shortLink = data.shortenedUrl || data.url || data.phasedUrl;
-                document.getElementById('result-link4m').value = shortLink;
-                document.getElementById('result-link4m').style.display = 'block';
-                document.getElementById('copy-link4m-btn').style.display = 'block';
-            } else {
-                // Fallback nếu API trả về cấu trúc khác
-                document.getElementById('result-link4m').value = "Tạo thành công (Kiểm tra console nếu lỗi)";
-                console.log(data);
-            }
-        } catch (e) {
-            // Trường hợp CORS chặn gọi trực tiếp từ trình duyệt, tạo link thủ công theo chuẩn API GET của Link4M
-            const manualLink = `https://link4m.com/api?api=${LINK4M_TOKEN}&url=${encodeURIComponent(urlInput)}`;
-            document.getElementById('result-link4m').value = manualLink;
-            document.getElementById('copy-link4m-btn').style.display = 'block';
-            alert("Đã tạo đường dẫn API Link4M thành công!");
-        }
-    }
-
-    function copyText(elementId, msg) {
-        const text = document.getElementById(elementId).value || document.getElementById(elementId).innerText;
-        navigator.clipboard.writeText(text);
-        alert(msg);
+    function copyKey() {
+        const keyText = document.getElementById('key-text').innerText;
+        navigator.clipboard.writeText(keyText);
+        alert("Đã sao chép Key: " + keyText);
     }
 
     function layKeyKhac() {
