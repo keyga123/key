@@ -3,65 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TN Gaming - Key Vĩnh Viễn</title>
+    <title>TN Gaming - Key System</title>
     <style>
         @keyframes rgbGlow {
-            0% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
-            50% { color: #00ffcc; border-color: #00ffcc; box-shadow: 0 0 20px rgba(0,255,204,0.4); }
-            100% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
+            0% { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56,189,248,0.3); }
+            50% { border-color: #22c55e; box-shadow: 0 0 20px rgba(34,197,94,0.3); }
+            100% { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56,189,248,0.3); }
         }
 
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-        
-        .box { 
-            background: #1a1a24; 
-            width: 90%; 
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: #090d16; 
+            color: #fff; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+
+        .card { 
+            background: #111827; 
+            width: 100%; 
             max-width: 380px; 
-            padding: 30px 25px; 
+            padding: 25px; 
             border-radius: 16px; 
             text-align: center; 
-            border: 2px solid #ff0000;
-            animation: rgbGlow 3s linear infinite;
+            border: 2px solid #38bdf8;
+            animation: rgbGlow 4s linear infinite;
+            box-sizing: border-box;
         }
 
-        h2 { margin-top: 0; letter-spacing: 1.5px; animation: rgbGlow 3s linear infinite; }
-        p { color: #aaa; font-size: 14px; line-height: 1.5; }
-        
-        #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00ffcc; }
-        #key-text { font-size: 22px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; }
-        
-        .copy-btn { 
-            background: linear-gradient(45deg, #00aa7f, #00d49f); 
-            color: #000; 
-            border: none; 
-            padding: 12px 20px; 
+        h2 { 
+            margin-top: 0; 
+            color: #38bdf8; 
+            letter-spacing: 1px; 
+            font-size: 22px; 
+            margin-bottom: 5px;
+        }
+
+        .subtitle { 
+            color: #94a3b8; 
+            font-size: 13px; 
+            margin-bottom: 20px; 
+        }
+
+        .key-display-box { 
+            background: #0b0f19; 
+            padding: 15px; 
+            border-radius: 12px; 
+            border: 1px dashed #334155; 
+            margin-bottom: 20px; 
+        }
+
+        .key-label { 
+            font-size: 12px; 
+            color: #64748b; 
+            margin-bottom: 5px; 
+            text-transform: uppercase; 
+        }
+
+        #key-text { 
+            font-size: 20px; 
+            font-weight: bold; 
+            color: #22c55e; 
+            letter-spacing: 1px; 
+            word-break: break-all;
+        }
+
+        .btn { 
+            width: 100%; 
+            padding: 13px; 
             font-size: 15px; 
             border-radius: 10px; 
             cursor: pointer; 
             font-weight: bold; 
-            width: 100%; 
-            margin-top: 15px; 
+            border: none; 
             transition: 0.2s; 
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            text-decoration: none;
+            display: inline-block;
         }
+
+        .btn-copy { 
+            background: #334155; 
+            color: #fff; 
+        }
+        .btn-copy:hover { background: #475569; }
+
+        .btn-get { 
+            background: #ef4444; 
+            color: #fff; 
+            margin-bottom: 0;
+        }
+        .btn-get:hover { background: dc2626; }
     </style>
 </head>
 <body>
 
-<div class="box">
-    <h2>TN GAMING VIP</h2>
-    <p>Mã Key vĩnh viễn duy nhất cho hệ thống:</p>
+<div class="card">
+    <h2>TN GAMING KEY</h2>
+    <div class="subtitle">Bạn đã nhận Key hôm nay:</div>
     
-    <div id="key-box">
-        <div id="key-text">tngaming2011</div>
+    <div class="key-display-box">
+        <div class="key-label">Mã Key Của Bạn:</div>
+        <div id="key-text">TN24H-L6D1ZVRO</div>
     </div>
 
-    <button class="copy-btn" onclick="copyKey()">Sao Chép Key Vĩnh Viễn</button>
+    <button class="btn btn-copy" onclick="copyKey()">Sao chép Key</button>
+    <a href="https://tieb0iedbd8uhsb.blogspot.com/2026/10/gagaming-vuot-link-lay-key-box-sizing_01383317790.html?m=1" class="btn btn-get">Lấy Key Khác</a>
 </div>
 
 <script>
+    // Tự động tạo mã key ngẫu nhiên dạng TN24H-XXXX cho khách khi vào trang
+    function generateRandomKey() {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let randomStr = "";
+        for (let i = 0; i < 8; i++) {
+            randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return "TN24H-" + randomStr;
+    }
+
+    // Gán key lên màn hình
+    const currentKey = generateRandomKey();
+    document.getElementById("key-text").innerText = currentKey;
+
     function copyKey() {
-        navigator.clipboard.writeText("tngaming2011");
-        alert("Đã sao chép Key vĩnh viễn: tngaming2011");
+        const keyVal = document.getElementById("key-text").innerText;
+        navigator.clipboard.writeText(keyVal).then(() => {
+            alert("Đã sao chép Key: " + keyVal);
+        });
     }
 </script>
 
