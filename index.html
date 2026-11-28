@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TN Gaming - Nhận Key 24H</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         @keyframes rgbGlow {
             0% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
@@ -139,7 +138,12 @@
     const SUPABASE_KEY = 'sb_publishable_zqcU8OR7rabp_KrzGyvBuw_MOcPaljs';
     const BLOGGER_LINK = 'https://tieb0iedbd8uhsb.blogspot.com/2026/10/gagaming-vuot-link-lay-key-box-sizing_01383317790.html?m=1';
     
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseHeaders = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+    };
 
     window.onload = function() {
         const savedKey = localStorage.getItem('tn_saved_key');
@@ -175,21 +179,29 @@
 
         const newKey = randomKey('24H');
 
-        const { error } = await db
-            .from('keys')
-            .insert([{ key_code: newKey, hwid: '' }]);
+        try {
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/keys`, {
+                method: "POST",
+                headers: supabaseHeaders,
+                body: JSON.stringify({ key_code: newKey, hwid: '' })
+            });
 
-        if (error) {
-            alert("Lỗi kết nối máy chủ, vui lòng thử lại!");
+            if (response.ok) {
+                localStorage.setItem('tn_saved_key', newKey);
+                localStorage.setItem('tn_saved_time', Date.now().toString());
+                
+                btn.style.display = 'none';
+                document.getElementById('desc').innerText = "Mã Key của bạn đã sẵn sàng:";
+                hienThiKey(newKey);
+            } else {
+                alert("Lỗi máy chủ Supabase! Vui lòng thử lại.");
+                btn.disabled = false;
+                btn.innerText = "NHẬN KEY NGAY";
+            }
+        } catch (err) {
+            alert("Lỗi kết nối mạng!");
             btn.disabled = false;
             btn.innerText = "NHẬN KEY NGAY";
-        } else {
-            localStorage.setItem('tn_saved_key', newKey);
-            localStorage.setItem('tn_saved_time', Date.now().toString());
-            
-            btn.style.display = 'none';
-            document.getElementById('desc').innerText = "Mã Key của bạn đã sẵn sàng:";
-            hienThiKey(newKey);
         }
     }
 
@@ -225,59 +237,67 @@
     }
 
     async function loadAdminKeys() {
-        const { data, error } = await db.from('keys').select('key_code');
-        const container = document.getElementById('adminKeyList');
-        container.innerHTML = '';
-
-        if (error) {
-            container.innerHTML = '<div style="color:red; font-size:12px;">Lỗi tải danh sách key!</div>';
-            return;
-        }
-
-        if (data && data.length > 0) {
-            data.forEach(item => {
-                let isVip = item.key_code.includes('VIP');
-                let colorTag = isVip ? '#eab308' : '#00ffcc';
-                container.innerHTML += `
-                    <div class="key-item">
-                        <span style="font-family:monospace; color:${colorTag};">${item.key_code}</span>
-                        <button class="del-btn" onclick="adminXoaKey('${item.key_code}')">Xóa</button>
-                    </div>
-                `;
+        try {
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/keys?select=key_code`, {
+                headers: supabaseHeaders
             });
-        } else {
-            container.innerHTML = '<div style="color:#777; font-size:12px;">Chưa có key nào.</div>';
+            const data = await response.json();
+            const container = document.getElementById('adminKeyList');
+            container.innerHTML = '';
+
+            if (Array.isArray(data) && data.length > 0) {
+                data.forEach(item => {
+                    let isVip = item.key_code.includes('VIP');
+                    let colorTag = isVip ? '#eab308' : '#00ffcc';
+                    container.innerHTML += `
+                        <div class="key-item">
+                            <span style="font-family:monospace; color:${colorTag};">${item.key_code}</span>
+                            <button class="del-btn" onclick="adminXoaKey('${item.key_code}')">Xóa</button>
+                        </div>
+                    `;
+                });
+            } else {
+                container.innerHTML = '<div style="color:#777; font-size:12px;">Chưa có key nào.</div>';
+            }
+        } catch (e) {
+            document.getElementById('adminKeyList').innerHTML = '<div style="color:red; font-size:12px;">Lỗi tải danh sách key!</div>';
         }
     }
 
     async function adminThemKey(type) {
         const customInput = document.getElementById('customKeyInput').value.trim();
-        let keyToAdd = "";
+        let keyToAdd = customInput !== "" ? customInput : randomKey(type);
 
-        if (customInput !== "") {
-            keyToAdd = customInput;
-        } else {
-            keyToAdd = randomKey(type); // Sẽ sinh ra dạng TN-VIP-xxxx nếu là vĩnh viễn
-        }
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/keys`, {
+            method: "POST",
+            headers: supabaseHeaders,
+            body: JSON.stringify({ key_code: keyToAdd, hwid: '' })
+        });
 
-        const { error } = await db.from('keys').insert([{ key_code: keyToAdd, hwid: '' }]);
-        if (error) {
-            alert("Lỗi khi thêm key (có thể bị trùng mã)!");
-        } else {
-            alert("Đã tạo thành công Key (" + type + "): " + keyToAdd);
+        if (response.ok) {
+            alert("Đã thêm thành công Key: " + keyToAdd);
             document.getElementById('customKeyInput').value = "";
             loadAdminKeys();
+        } else {
+            alert("Lỗi! Key có thể bị trùng mã.");
         }
     }
 
     async function adminXoaKey(keyCode) {
         if (!confirm("Bạn có chắc muốn xóa key: " + keyCode + " không?")) return;
 
-        const { error } = await db.from('keys').delete().eq('key_code', keyCode);
-        if (error) {
-            alert("Lỗi khi xóa key!");
-        } else {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/keys?key_code=eq.${keyCode}`, {
+            method: "DELETE",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + SUPABASE_KEY
+            }
+        });
+
+        if (response.ok) {
             loadAdminKeys();
+        } else {
+            alert("Lỗi khi xóa key!");
         }
     }
 </script>
