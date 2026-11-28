@@ -6,16 +6,59 @@
     <title>TN Gaming - Nhận Key 24H</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
+        /* Hiệu ứng chạy đổi màu RGB 7 màu siêu nhanh cho viền và tiêu đề */
+        @keyframes rgbGlow {
+            0% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
+            14% { color: #ff7f00; border-color: #ff7f00; box-shadow: 0 0 20px rgba(255,127,0,0.4); }
+            28% { color: #ffff00; border-color: #ffff00; box-shadow: 0 0 20px rgba(255,255,0,0.4); }
+            42% { color: #00ff00; border-color: #00ff00; box-shadow: 0 0 20px rgba(0,255,0,0.4); }
+            57% { color: #00ffff; border-color: #00ffff; box-shadow: 0 0 20px rgba(0,255,255,0.4); }
+            71% { color: #0000ff; border-color: #0000ff; box-shadow: 0 0 20px rgba(0,0,255,0.4); }
+            85% { color: #8b00ff; border-color: #8b00ff; box-shadow: 0 0 20px rgba(139,0,255,0.4); }
+            100% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
+        }
+
         body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .box { background: #1a1a24; width: 90%; max-width: 380px; padding: 30px 25px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); text-align: center; border: 1px solid #2a2a3a; }
-        h2 { margin-top: 0; color: #00ffcc; letter-spacing: 1px; }
+        
+        .box { 
+            background: #1a1a24; 
+            width: 90%; 
+            max-width: 380px; 
+            padding: 30px 25px; 
+            border-radius: 16px; 
+            text-align: center; 
+            border: 2px solid #ff0000;
+            animation: rgbGlow 2s linear infinite; /* Chỉnh số giây nhỏ lại (ví dụ 1s hoặc 2s) để đổi màu cực nhanh */
+        }
+
+        h2 { 
+            margin-top: 0; 
+            letter-spacing: 1.5px; 
+            animation: rgbGlow 2s linear infinite;
+        }
+
         p { color: #aaa; font-size: 14px; line-height: 1.5; }
-        button { background: linear-gradient(45deg, #00aa7f, #00d49f); color: #000; border: none; padding: 14px 20px; font-size: 16px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px; transition: 0.2s; }
+        
+        button { 
+            background: linear-gradient(45deg, #00aa7f, #00d49f); 
+            color: #000; 
+            border: none; 
+            padding: 14px 20px; 
+            font-size: 16px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            width: 100%; 
+            margin-top: 15px; 
+            transition: 0.2s; 
+        }
         button:disabled { background: #333; color: #777; cursor: not-allowed; }
+        
         #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00aa7f; display: none; }
         #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
         .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: auto; }
         .notice-box { background: rgba(0, 255, 200, 0.1); border: 1px solid #00aa7f; color: #00ffcc; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; display: none; }
+        .error-box { background: rgba(255, 75, 75, 0.1); border: 1px solid #ff4b4b; color: #ff6b6b; padding: 15px; border-radius: 8px; font-size: 14px; line-height: 1.5; display: none; }
     </style>
 </head>
 <body>
@@ -24,8 +67,12 @@
     <h2>TN GAMING KEY</h2>
     <p id="desc">Key miễn phí có thời hạn sử dụng 24 giờ và khóa theo thiết bị.</p>
     
+    <div id="error-msg" class="error-box">
+        <b>Truy cập bị từ chối!</b><br>Vui lòng lấy link vượt quảng cáo từ trong Script Roblox để nhận Key.
+    </div>
+
     <div id="notice" class="notice-box">Đã vượt link thành công! Bấm nút bên dưới để nhận Key.</div>
-    <button id="btn-get" onclick="xuLyNhanKey()">NHẬN KEY NGAY</button>
+    <button id="btn-get" onclick="xuLyNhanKey()" style="display:none;">NHẬN KEY NGAY</button>
 
     <div id="key-box">
         <div style="font-size: 12px; color: #888; margin-bottom: 5px;">MÃ KEY CỦA BẠN:</div>
@@ -40,7 +87,6 @@
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     window.onload = function() {
-        // Kiểm tra xem đã nhận key trong 24h qua chưa
         const savedKey = localStorage.getItem('tn_saved_key');
         const savedTime = localStorage.getItem('tn_saved_time');
         
@@ -48,7 +94,6 @@
             const hoursPassed = (Date.now() - parseInt(savedTime)) / (1000 * 60 * 60);
             if (hoursPassed < 24) {
                 hienThiKey(savedKey);
-                document.getElementById('btn-get').style.display = 'none';
                 document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay:";
                 return;
             } else {
@@ -57,8 +102,16 @@
             }
         }
 
-        // Cho phép hiển thị nút luôn để test và chạy mượt mà không bị lỗi ẩn nút mất xác nữa
-        document.getElementById('notice').style.display = 'block';
+        const referrer = document.referrer;
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        if (referrer.includes("link4m") || urlParams.has("bypass")) {
+            document.getElementById('notice').style.display = 'block';
+            document.getElementById('btn-get').style.display = 'block';
+        } else {
+            document.getElementById('error-msg').style.display = 'block';
+            document.getElementById('desc').style.display = 'none';
+        }
     };
 
     function randomKey(length) {
