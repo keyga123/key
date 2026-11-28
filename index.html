@@ -71,13 +71,15 @@
         <div style="font-size: 12px; color: #888; margin-bottom: 5px;">MÃ KEY CỦA BẠN:</div>
         <div id="key-text">---</div>
         <button class="copy-btn" onclick="copyKey()">Sao chép Key</button>
-        <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác / Tạo Mới</button>
+        <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác</button>
     </div>
 </div>
 
 <script>
     const SUPABASE_URL = 'https://gfkadwepacfldchaabsn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zqcU8OR7rabp_KrzGyvBuw_MOcPaljs';
+    const BLOGGER_LINK = 'https://tieb0iedbd8uhsb.blogspot.com/2026/10/gagaming-vuot-link-lay-key-box-sizing_01383317790.html?m=1';
+    
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     window.onload = function() {
@@ -143,11 +145,10 @@
     }
 
     function layKeyKhac() {
-        if (confirm("Bạn có chắc muốn lấy key mới không?")) {
-            localStorage.removeItem('tn_saved_key');
-            localStorage.removeItem('tn_saved_time');
-            location.reload();
-        }
+        // Xóa lưu trữ cũ và chuyển hướng thẳng sang trang Blogger yêu cầu
+        localStorage.removeItem('tn_saved_key');
+        localStorage.removeItem('tn_saved_time');
+        window.location.href = BLOGGER_LINK;
     }
 </script>
 
