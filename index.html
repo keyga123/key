@@ -3,20 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TN Gaming - Nhận Key 24H</title>
+    <title>TN Gaming - Key Vĩnh Viễn</title>
     <style>
         @keyframes rgbGlow {
             0% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
-            14% { color: #ff7f00; border-color: #ff7f00; box-shadow: 0 0 20px rgba(255,127,0,0.4); }
-            28% { color: #ffff00; border-color: #ffff00; box-shadow: 0 0 20px rgba(255,255,0,0.4); }
-            42% { color: #00ff00; border-color: #00ff00; box-shadow: 0 0 20px rgba(0,255,0,0.4); }
-            57% { color: #00ffff; border-color: #00ffff; box-shadow: 0 0 20px rgba(0,255,255,0.4); }
-            71% { color: #0000ff; border-color: #0000ff; box-shadow: 0 0 20px rgba(0,0,255,0.4); }
-            85% { color: #8b00ff; border-color: #8b00ff; box-shadow: 0 0 20px rgba(139,0,255,0.4); }
+            50% { color: #00ffcc; border-color: #00ffcc; box-shadow: 0 0 20px rgba(0,255,204,0.4); }
             100% { color: #ff0000; border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.4); }
         }
 
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f13; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
         
         .box { 
             background: #1a1a24; 
@@ -26,24 +21,21 @@
             border-radius: 16px; 
             text-align: center; 
             border: 2px solid #ff0000;
-            animation: rgbGlow 2s linear infinite;
-            margin-bottom: 30px;
+            animation: rgbGlow 3s linear infinite;
         }
 
-        h2 { 
-            margin-top: 0; 
-            letter-spacing: 1.5px; 
-            animation: rgbGlow 2s linear infinite;
-        }
-
+        h2 { margin-top: 0; letter-spacing: 1.5px; animation: rgbGlow 3s linear infinite; }
         p { color: #aaa; font-size: 14px; line-height: 1.5; }
         
-        button { 
+        #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00ffcc; }
+        #key-text { font-size: 22px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; }
+        
+        .copy-btn { 
             background: linear-gradient(45deg, #00aa7f, #00d49f); 
             color: #000; 
             border: none; 
-            padding: 14px 20px; 
-            font-size: 16px; 
+            padding: 12px 20px; 
+            font-size: 15px; 
             border-radius: 10px; 
             cursor: pointer; 
             font-weight: bold; 
@@ -51,254 +43,25 @@
             margin-top: 15px; 
             transition: 0.2s; 
         }
-        button:disabled { background: #333; color: #777; cursor: not-allowed; }
-        
-        #key-box { margin-top: 20px; background: #121218; padding: 15px; border-radius: 10px; border: 1px dashed #00aa7f; display: none; }
-        #key-text { font-size: 20px; font-weight: bold; color: #00ffcc; letter-spacing: 1px; user-select: all; word-break: break-all; }
-        .copy-btn { background: #2a2a3a; color: #fff; font-size: 13px; padding: 8px 15px; margin-top: 10px; width: 100%; }
-        .reset-btn { background: #3a2a2a; color: #ff6b6b; font-size: 13px; padding: 10px 15px; margin-top: 10px; width: 100%; border: 1px solid #ff4b4b; }
-
-        /* Giao diện Admin Panel bên dưới */
-        .admin-box {
-            background: #1a1a24;
-            width: 90%;
-            max-width: 380px;
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid #38bdf8;
-            box-sizing: border-box;
-        }
-        .admin-box h3 { color: #38bdf8; margin-top: 0; font-size: 16px; text-align: center; }
-        .admin-box input {
-            width: 100%;
-            padding: 10px;
-            background: #121218;
-            border: 1px solid #333;
-            color: #fff;
-            border-radius: 8px;
-            box-sizing: border-box;
-            margin-bottom: 10px;
-        }
-        .admin-btn { background: #38bdf8; color: #000; padding: 10px; font-size: 14px; margin-top: 0; font-weight: bold; }
-        .vip-btn { background: #eab308; color: #000; padding: 10px; font-size: 14px; margin-top: 8px; font-weight: bold; }
-        .key-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #121218;
-            padding: 8px 10px;
-            margin-bottom: 6px;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-        .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; width: auto; margin: 0; }
     </style>
 </head>
 <body>
 
 <div class="box">
-    <h2>TN GAMING KEY</h2>
-    <p id="desc">Nhấn nút bên dưới để nhận Key sử dụng trong 24 giờ.</p>
+    <h2>TN GAMING VIP</h2>
+    <p>Mã Key vĩnh viễn duy nhất cho hệ thống:</p>
     
-    <button id="btn-get" onclick="xuLyNhanKey()">NHẬN KEY NGAY</button>
-
     <div id="key-box">
-        <div style="font-size: 12px; color: #888; margin-bottom: 5px;">MÃ KEY CỦA BẠN:</div>
-        <div id="key-text">---</div>
-        <button class="copy-btn" onclick="copyKey()">Sao chép Key</button>
-        <button class="reset-btn" onclick="layKeyKhac()">Lấy Key Khác</button>
-    </div>
-</div>
-
-<!-- KHUNG QUẢN LÝ ADMIN -->
-<div class="admin-box">
-    <h3>KHU VỰC ADMIN</h3>
-    
-    <!-- Đăng nhập -->
-    <div id="admin-login">
-        <input type="password" id="adminPass" placeholder="Nhập mật khẩu Admin...">
-        <button class="admin-btn" onclick="checkAdminLogin()">Đăng Nhập</button>
+        <div id="key-text">tngaming2011</div>
     </div>
 
-    <!-- Bảng điều khiển admin -->
-    <div id="admin-panel" style="display: none;">
-        <input type="text" id="customKeyInput" placeholder="Nhập mã key tùy chỉnh...">
-        <button class="admin-btn" onclick="adminThemKey('24H')">Thêm Key 24H</button>
-        <button class="vip-btn" onclick="adminThemKey('VIP')">✨ Tạo Key Vĩnh Viễn (VIP)</button>
-        
-        <p style="font-size: 13px; color: #aaa; margin: 15px 0 5px 0; text-align: left;">Danh sách Key hiện tại:</p>
-        <div id="adminKeyList" style="max-height: 180px; overflow-y: auto; text-align: left;">
-            <!-- Load key vào đây -->
-        </div>
-    </div>
+    <button class="copy-btn" onclick="copyKey()">Sao Chép Key Vĩnh Viễn</button>
 </div>
 
 <script>
-    const SUPABASE_URL = 'https://gfkadwepacfldchaabsn.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_zqcU8OR7rabp_KrzGyvBuw_MOcPaljs';
-    const BLOGGER_LINK = 'https://tieb0iedbd8uhsb.blogspot.com/2026/10/gagaming-vuot-link-lay-key-box-sizing_01383317790.html?m=1';
-    
-    const supabaseHeaders = {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
-    };
-
-    window.onload = function() {
-        const savedKey = localStorage.getItem('tn_saved_key');
-        const savedTime = localStorage.getItem('tn_saved_time');
-        
-        if (savedKey && savedTime) {
-            const hoursPassed = (Date.now() - parseInt(savedTime)) / (1000 * 60 * 60);
-            if (hoursPassed < 24) {
-                hienThiKey(savedKey);
-                document.getElementById('desc').innerText = "Bạn đã nhận Key hôm nay:";
-                document.getElementById('btn-get').style.display = 'none';
-            } else {
-                localStorage.removeItem('tn_saved_key');
-                localStorage.removeItem('tn_saved_time');
-            }
-        }
-    };
-
-    function randomKey(type) {
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        let prefix = (type === 'VIP') ? 'TN-VIP-' : 'TN24H-';
-        let result = prefix;
-        for (let i = 0; i < 8; i++) {
-            result += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return result;
-    }
-
-    async function xuLyNhanKey() {
-        const btn = document.getElementById('btn-get');
-        btn.disabled = true;
-        btn.innerText = "Đang khởi tạo Key...";
-
-        const newKey = randomKey('24H');
-
-        try {
-            const response = await fetch(`${SUPABASE_URL}/rest/v1/keys`, {
-                method: "POST",
-                headers: supabaseHeaders,
-                body: JSON.stringify({ key_code: newKey, hwid: '' })
-            });
-
-            if (response.ok) {
-                localStorage.setItem('tn_saved_key', newKey);
-                localStorage.setItem('tn_saved_time', Date.now().toString());
-                
-                btn.style.display = 'none';
-                document.getElementById('desc').innerText = "Mã Key của bạn đã sẵn sàng:";
-                hienThiKey(newKey);
-            } else {
-                alert("Lỗi máy chủ Supabase! Vui lòng thử lại.");
-                btn.disabled = false;
-                btn.innerText = "NHẬN KEY NGAY";
-            }
-        } catch (err) {
-            alert("Lỗi kết nối mạng!");
-            btn.disabled = false;
-            btn.innerText = "NHẬN KEY NGAY";
-        }
-    }
-
-    function hienThiKey(key) {
-        document.getElementById('key-box').style.display = 'block';
-        document.getElementById('key-text').innerText = key;
-    }
-
     function copyKey() {
-        const keyText = document.getElementById('key-text').innerText;
-        navigator.clipboard.writeText(keyText);
-        alert("Đã sao chép Key: " + keyText);
-    }
-
-    function layKeyKhac() {
-        localStorage.removeItem('tn_saved_key');
-        localStorage.removeItem('tn_saved_time');
-        window.location.href = BLOGGER_LINK;
-    }
-
-    // --- LOGIC ADMIN ---
-    const ADMIN_PASS = "admin_gagaming_123"; // Mật khẩu admin
-
-    function checkAdminLogin() {
-        const input = document.getElementById('adminPass').value;
-        if (input === ADMIN_PASS) {
-            document.getElementById('admin-login').style.display = 'none';
-            document.getElementById('admin-panel').style.display = 'block';
-            loadAdminKeys();
-        } else {
-            alert("Mật khẩu Admin không đúng!");
-        }
-    }
-
-    async function loadAdminKeys() {
-        try {
-            const response = await fetch(`${SUPABASE_URL}/rest/v1/keys?select=key_code`, {
-                headers: supabaseHeaders
-            });
-            const data = await response.json();
-            const container = document.getElementById('adminKeyList');
-            container.innerHTML = '';
-
-            if (Array.isArray(data) && data.length > 0) {
-                data.forEach(item => {
-                    let isVip = item.key_code.includes('VIP');
-                    let colorTag = isVip ? '#eab308' : '#00ffcc';
-                    container.innerHTML += `
-                        <div class="key-item">
-                            <span style="font-family:monospace; color:${colorTag};">${item.key_code}</span>
-                            <button class="del-btn" onclick="adminXoaKey('${item.key_code}')">Xóa</button>
-                        </div>
-                    `;
-                });
-            } else {
-                container.innerHTML = '<div style="color:#777; font-size:12px;">Chưa có key nào.</div>';
-            }
-        } catch (e) {
-            document.getElementById('adminKeyList').innerHTML = '<div style="color:red; font-size:12px;">Lỗi tải danh sách key!</div>';
-        }
-    }
-
-    async function adminThemKey(type) {
-        const customInput = document.getElementById('customKeyInput').value.trim();
-        let keyToAdd = customInput !== "" ? customInput : randomKey(type);
-
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/keys`, {
-            method: "POST",
-            headers: supabaseHeaders,
-            body: JSON.stringify({ key_code: keyToAdd, hwid: '' })
-        });
-
-        if (response.ok) {
-            alert("Đã thêm thành công Key: " + keyToAdd);
-            document.getElementById('customKeyInput').value = "";
-            loadAdminKeys();
-        } else {
-            alert("Lỗi! Key có thể bị trùng mã.");
-        }
-    }
-
-    async function adminXoaKey(keyCode) {
-        if (!confirm("Bạn có chắc muốn xóa key: " + keyCode + " không?")) return;
-
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/keys?key_code=eq.${keyCode}`, {
-            method: "DELETE",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": "Bearer " + SUPABASE_KEY
-            }
-        });
-
-        if (response.ok) {
-            loadAdminKeys();
-        } else {
-            alert("Lỗi khi xóa key!");
-        }
+        navigator.clipboard.writeText("tngaming2011");
+        alert("Đã sao chép Key vĩnh viễn: tngaming2011");
     }
 </script>
 
